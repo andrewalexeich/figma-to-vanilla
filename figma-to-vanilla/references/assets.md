@@ -1,6 +1,6 @@
 # Fonts, Images, SVG
 
-This skill is used to work with fonts, images, and SVG assets when implementing a static HTML/CSS/JS layout based on a Figma design.
+This reference is used to work with fonts, images, and SVG assets when implementing a static HTML/CSS/JS layout based on a Figma design.
 
 The main task is to accurately identify the fonts and graphic assets used in Figma, correctly load local fonts or Google Fonts, and prepare raster images in the optimized WebP format without losing quality or deviating from the original design.
 

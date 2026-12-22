@@ -3,7 +3,7 @@
 <p align="center">
   <strong>From Figma designs to production-ready websites.</strong>
   <br>
-  A modular AI Agent Skill for building responsive websites with HTML, CSS, and Vanilla JavaScript.
+  A modular AI agent skill for building responsive websites with HTML, CSS, and Vanilla JavaScript.
 </p>
 
 <p align="center">
@@ -27,20 +27,19 @@
   <a href="#features">Features</a> ·
   <a href="#technology-stack">Technology Stack</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="#supported-ai-agents">Supported AI Agents</a> ·
+  <a href="#agent-compatibility">Agent Compatibility</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#workflow">Workflow</a> ·
-  <a href="#limitations">Limitations</a> ·
-  <a href="#requirements">Requirements</a>
+  <a href="#limitations">Limitations</a>
 </p>
 
 ---
 
 ## Overview
 
-**Figma to Vanilla** is a modular AI Agent Skill designed to turn Figma designs into accurate, responsive, and maintainable websites using native web technologies.
+**Figma to Vanilla** is a modular AI agent skill designed to turn Figma designs into accurate, responsive, and maintainable websites using native web technologies.
 
-It provides AI coding agents with a structured development methodology covering the entire Figma-to-Web workflow — from design analysis and layout implementation to responsive behavior, animations, visual verification, and production preparation.
+It provides AI agents with a structured development methodology for building websites from Figma designs — from design analysis and layout implementation to responsive behavior, animations, visual verification, and production preparation.
 
 Instead of relying on a single large prompt, the project uses a modular architecture with a main skill and dedicated technical references.
 
@@ -63,57 +62,54 @@ The project is intended for several audiences:
 
 ## Features
 
-<table border="1">
+
+<table>
   <tr>
     <td width="33.33%" valign="top">
-      <strong>🎨 Figma Integration</strong><br>
-      <p>Retrieve and analyze design information directly through Figma MCP.</p>
+      <p><strong>🎨 Figma Integration</strong></p>
+      <p>Retrieve and analyze design information through supported Figma MCP servers.</p>
     </td>
     <td width="33.33%" valign="top">
-      <strong>📐 Layout Analysis</strong><br>
+      <p><strong>📐 Layout Analysis</strong></p>
       <p>Understand Auto Layout, Layout Grid, spacing, dimensions, and positioning.</p>
     </td>
     <td width="33.33%" valign="top">
-      <strong>🧩 Component Implementation</strong><br>
+      <p><strong>🧩 Component Implementation</strong></p>
       <p>Translate Figma Components, Component Sets, and Variants into reusable structures.</p>
     </td>
   </tr>
   <tr>
     <td width="33.33%" valign="top">
-      <strong>📱 Responsive Development</strong><br>
+      <p><strong>📱 Responsive Development</strong></p>
       <p>Build fluid layouts, responsive containers, and breakpoint-specific adjustments.</p>
     </td>
     <td width="33.33%" valign="top">
-      <strong>🎯 CSS Architecture</strong><br>
+      <p><strong>🎯 CSS Architecture</strong></p>
       <p>Apply CSS variables, BEM methodology, and consistent styling conventions.</p>
     </td>
     <td width="33.33%" valign="top">
-      <strong>🔤 Typography & Assets</strong><br>
+      <p><strong>🔤 Typography &amp; Assets</strong></p>
       <p>Implement fonts, typography, images, SVG files, and favicons.</p>
     </td>
   </tr>
   <tr>
     <td width="33.33%" valign="top">
-      <strong>✨ Animations</strong><br>
+      <p><strong>✨ Animations</strong></p>
       <p>Implement animations, transitions, and interactive states.</p>
     </td>
     <td width="33.33%" valign="top">
-      <strong>🔍 Visual Verification</strong><br>
+      <p><strong>🔍 Visual Verification</strong></p>
       <p>Compare browser renders with Figma exports using pixel-level image comparison and visual metrics when the required tools are available, then refine visual discrepancies.</p>
     </td>
     <td width="33.33%" valign="top">
-      <strong>🚀 Production Preparation</strong><br>
+      <p><strong>🚀 Production Preparation</strong></p>
       <p>Prepare production files, minify CSS and JavaScript, convert raster images to WebP, and organize the website for deployment.</p>
     </td>
   </tr>
   <tr>
-    <td width="33.33%" valign="top">
-      <strong>🛠️ Environment Preflight</strong><br>
-      <p>Detect available tools and identify missing dependencies before implementation.</p>
-    </td>
-    <td width="33.33%" valign="top">
-      <strong>🔄 Upstream Synchronization</strong><br>
-      <p>Check for upstream Skill updates and manage local changes and contribution workflows.</p>
+    <td colspan="3" valign="top">
+      <p><strong>🛠️ Environment Preflight</strong></p>
+      <p>Check the development environment for required tools and dependencies before implementation.</p>
     </td>
   </tr>
 </table>
@@ -159,55 +155,9 @@ Figma to Vanilla follows a modular skill architecture.
 
 The main `SKILL.md` defines the overall workflow and determines which technical references are relevant to the current task. Each reference focuses on a specific area of implementation.
 
-### Repository Structure
-
-```text
-figma-to-vanilla/
-├── .agents/
-│   └── skills/
-│       └── figma-to-vanilla/
-│           ├── SKILL.md
-│           ├── references/
-│           │   ├── animations.md
-│           │   ├── assets.md
-│           │   ├── css-conventions.md
-│           │   ├── design-system.md
-│           │   ├── figma-components.md
-│           │   ├── figma-layout.md
-│           │   ├── fluid-responsive.md
-│           │   ├── mcp-rules.md
-│           │   ├── preflight.md
-│           │   ├── production-git.md
-│           │   ├── structure.md
-│           │   ├── sync-and-contribute.md
-│           │   └── verification.md
-│           └── scripts/
-│               ├── preflight.mjs
-│               ├── preflight.py
-│               └── preflight.sh
-│
-├── .claude/
-│   └── skills/
-│       └── figma-to-vanilla/ # Same skill, provided separately for Claude Code
-│
-├── .github/
-│   └── workflows/
-│       └── release.yml
-│
-├── .vscode/
-│   └── settings.json
-│
-├── .mcp.json
-├── .gitignore
-├── AGENTS.md
-├── CLAUDE.md
-├── LICENSE
-└── README.md
-```
-
 ### Generated Website Structure
 
-The skill supports two website architectures. The following examples illustrate the typical source and production structures.
+The skill supports two project structures: single-page and multi-page websites. The following examples show how source files are organized during development and how the corresponding production files are arranged after the build.
 
 **Single-page**
 
@@ -282,23 +232,11 @@ project/
         └── favicons/
 ```
 
-The source structure keeps individual pages organized, while the production build places all HTML documents directly in the `build/` directory.
+In the multi-page architecture, additional source pages are stored in `src/pages/`, while all production HTML documents are placed directly in `build/`.
 
 - `src/` contains the original source files used during development.
 - `build/` contains optimized files prepared for production.
 - CSS and JavaScript files are minified during production preparation.
-- Original source files are preserved in `src/`.
-
-This separation keeps development files organized and prevents production output from interfering with the source code.
-
-### Development Configuration
-
-| File | Purpose |
-|---|---|
-| `.mcp.json` | Figma MCP server configuration for VS Code AI extensions that support this file. |
-| `.vscode/settings.json` | [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) configuration for local website preview. |
-
-The MCP configuration uses [figma-console-mcp](https://github.com/southleft/figma-console-mcp) and can serve as a reference when setting up the server in other AI coding agents.
 
 ### Skill References
 
@@ -313,10 +251,9 @@ The MCP configuration uses [figma-console-mcp](https://github.com/southleft/figm
 | `figma-layout.md` | Figma layout analysis and implementation |
 | `assets.md` | Fonts, images, and SVG assets |
 | `animations.md` | Animation analysis, timing, and interactive states |
-| `verification.md` | Live Server setup and iterative visual verification |
+| `verification.md` | Local HTTP server setup and iterative visual verification |
 | `preflight.md` | Development environment checks and required tool setup |
 | `production-git.md` | Minification, WebP, production, Git, and GitHub |
-| `sync-and-contribute.md` | Upstream synchronization and contribution workflow |
 
 This separation keeps the main skill concise while allowing detailed technical instructions to be loaded when needed.
 
@@ -334,100 +271,84 @@ All three scripts check the availability of tools used throughout the skill's wo
 
 The scripts provide human-readable output by default and support `--json` for machine-readable results.
 
-All three implementations generate a shared `config.env` file in the skill directory. It stores detected executable paths and environment information for subsequent workflow steps.
+All three implementations generate the same `config.env` file in the skill's root directory. It stores detected executable paths and environment information for use by subsequent workflow steps.
 
 The scripts do not install dependencies automatically. Missing tools are reported with installation guidance so the AI agent can explain their purpose and ask for the user's approval before installing anything.
 
 Only one script needs to be executed. The recommended selection order is `preflight.sh`, then `preflight.py`, and finally `preflight.mjs`, depending on which runtime is available.
 
-## Supported AI Agents
+## Agent Compatibility
 
-The skill uses the Agent Skills format and is intended for AI coding agents that support this format.
+Figma to Vanilla follows the open Agent Skills format and is compatible with AI agents that support this standard.
 
-| AI Agent | Skill Directory |
-|:---|:---|
-| OpenCode, Codex, Cline, and other compatible AI agents | `.agents/skills/` |
-| Claude Code | `.claude/skills/` |
+The repository maintains a single canonical copy of the skill in the `figma-to-vanilla/` directory. The Skills CLI handles installation into the appropriate agent-specific directories.
 
 ## Installation
 
-### 1. Clone the Repository
+### Requirements
+
+- Node.js (includes npm and npx).
+- An AI agent that supports the Agent Skills format.
+- For tasks that retrieve or analyze Figma designs, a connected Figma MCP server and access to the relevant Figma files. Required tools, accounts, and connection methods depend on the selected provider and setup.
+
+### Install the Skill
+
+Run:
 
 ```bash
-git clone https://github.com/andrewalexeich/figma-to-vanilla.git
+npx skills add andrewalexeich/figma-to-vanilla -g
 ```
 
-Open the cloned repository directly in your AI coding agent. The skill is already included in the repository, so no additional copying or installation is required.
+Select the AI agent(s) where you want to install the skill.
 
-### 2. Prepare Figma MCP
+The Skills CLI installs the skill into the directory used by the selected agent:
 
-Figma to Vanilla uses **`figma-console-mcp`** as its preferred MCP server for interacting with Figma.
+| AI agent | Global Installation Path |
+|:---|:---|
+| **Claude Code** | `~/.claude/skills/` |
+| **Codex**, **OpenCode**, and other compatible AI agents | `~/.agents/skills/` |
+| **Hermes Agent** | `~/.hermes/skills/` |
 
-Before using the skill for tasks involving Figma designs, make sure you have:
+The CLI supports additional agents and automatically detects their installation directories.
 
-- Node.js 18 or later installed.
-- Figma Desktop installed.
-- A personal Figma access token.
+Installing the skill does not connect or configure Figma MCP.
 
-No manual download of the package archive or global installation of `figma-console-mcp` is required. The package is downloaded automatically through `npx`.
+### Connect and Configure Figma MCP
 
-**To download the MCP package, open a terminal and run:**
+Figma MCP is required for tasks that retrieve or analyze Figma designs. The skill is provider-independent: it does not require a specific MCP implementation.
 
-```bash
-npx -y figma-console-mcp@latest --print-path
-```
+The official Remote MCP connects directly to Figma without requiring the desktop app and is the recommended starting point. The official Desktop MCP runs locally through the Figma desktop app and is an alternative for workflows that require it. Availability and capabilities depend on the MCP client and server implementation. Check the provider's documentation for compatibility and setup requirements.
 
-This command automatically downloads the package from npm if it is not already cached, prepares the Figma Desktop Bridge plugin files, and prints the plugin directory path. It exits without starting the MCP server.
+Use the following commands to connect to an MCP server. Replace the placeholder server names as needed; CLI options may vary by version.
 
-The MCP server can then be launched automatically by your AI coding agent using the same command specified in its MCP configuration.
+| AI agent | Official Remote (recommended) | Official Desktop (alternative) |
+| --- | --- | --- |
+| **Claude Code** | `claude mcp add --transport http figma-remote https://mcp.figma.com/mcp` | `claude mcp add --transport http figma-desktop http://127.0.0.1:3845/mcp` |
+| **Codex** | `codex mcp add figma-remote --url https://mcp.figma.com/mcp` | `codex mcp add figma-desktop --url http://127.0.0.1:3845/mcp` |
+| **OpenCode** | `opencode mcp add figma-remote --url https://mcp.figma.com/mcp` | `opencode mcp add figma-desktop --url http://127.0.0.1:3845/mcp` |
+| **Hermes Agent** | `hermes mcp add figma-remote --url https://mcp.figma.com/mcp --auth oauth` | `hermes mcp add figma-desktop --url http://127.0.0.1:3845/mcp` |
 
-### 3. Import and Run Figma Desktop Bridge
+Other compatible agents can use their own MCP CLI/configuration; not all options may be supported.
 
-The MCP server requires the **Figma Desktop Bridge** plugin to communicate with Figma Desktop.
+In addition to the official options above, third-party Figma MCP implementations are also available. One such option is [Figma Console MCP](https://github.com/southleft/figma-console-mcp), which provides additional capabilities. See its repository for setup instructions.
 
-You only need to import the plugin once initially. Re-importing may be required after certain server updates, as indicated in the release notes.
+Documentation:
 
-1. Open Figma Desktop.
-2. Go to **Plugins → Development → Import plugin from manifest...**.
-3. Navigate to the plugin directory printed by the `--print-path` command and select `manifest.json`.
+- [Official Figma MCP documentation](https://developers.figma.com/docs/figma-mcp-server/)
+- [Remote MCP setup](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)
+- [Figma Console MCP setup guide](https://docs.figma-console-mcp.southleft.com/setup)
 
-**Default plugin locations:**
+Connect the chosen server and configure it in the agent; the exact steps depend on the provider and client. Do not store tokens in the skill or shared project configuration.
 
-- **macOS:** `~/.figma-console-mcp/plugin/manifest.json`
-- **Windows:** `%USERPROFILE%\.figma-console-mcp\plugin\manifest.json`
+### Verify the Connection
 
-Use the path printed by `--print-path` if the plugin is installed in a different location.
+Restart the AI agent or reload its MCP connections if necessary. Verify that the chosen Figma MCP server is connected and exposes the tools required for the task. If the server is unavailable or lacks a required tool, check the provider's documentation and explain what is missing. Do not switch implementations without approval.
 
-4. After importing, open a Figma file and run **Plugins → Development → Figma Desktop Bridge**.
-5. Wait until the plugin displays the `Local · ready` status.
+### Start Building
 
-The imported plugin remains available in Figma's Development plugins. You only need to run it when you want to use Figma MCP.
+Open your project in the AI agent and provide a task involving a Figma design.
 
-### 4. Configure Figma MCP
-
-The MCP configuration depends on the AI coding agent you use.
-
-#### For VS Code
-
-The repository includes a preconfigured `.mcp.json` file in the project root containing the MCP server configuration for `figma-console-mcp`.
-
-Set the `FIGMA_ACCESS_TOKEN` environment variable to your personal Figma access token in the environment where VS Code runs.
-
-Open the project in VS Code and make sure GitHub Copilot uses the workspace MCP configuration. The `figma-console-mcp` server will be started by the Copilot agent when needed.
-
-#### For OpenCode, Claude Code, Codex, and other AI Agents
-
-You can ask your AI agent to read the preconfigured `.mcp.json` file, which contains the Figma MCP server command and required environment variables, and configure the `figma-console-mcp` server using the same settings in its own MCP configuration format.
-
-Make sure to provide your personal Figma access token through the environment variables required by your AI agent.
-
-After configuring the server, restart your AI agent if necessary and verify that the Figma MCP tools are available.
-
-### 5. Start Building
-
-Open your project in the AI coding agent and provide a task involving a Figma design.
-
-The agent will first determine whether the project should be implemented as a single-page or multi-page website. It will then use the main skill to analyze the provided Figma design through Figma MCP and load the relevant technical references.
+The agent will analyze the design through Figma MCP, select the appropriate single-page or multi-page architecture, and follow the relevant implementation instructions. For Figma-based tasks, the server must be available; if it is not, the agent should ask for the design data or explain what is missing rather than inventing it.
 
 ## Workflow
 
@@ -452,8 +373,6 @@ flowchart TD
 
 Visual verification is an iterative part of the process. If discrepancies are found, the relevant implementation is reviewed and corrected before proceeding.
 
-Before implementation, the skill checks the local copy against the upstream repository to identify outdated instructions. On the first task in a new environment, it also checks the available toolchain and identifies missing dependencies. No tools are installed without the user's approval.
-
 ## Development Principles
 
 The project is built around the following principles:
@@ -475,28 +394,6 @@ The accuracy and completeness of the generated website depend on several factors
 - **MCP Capabilities:** Available design data and operations depend on the installed Figma MCP server and its supported functionality.
 - **Visual Verification:** Some visual discrepancies may require manual inspection and adjustment.
 - **Responsive Behavior:** Responsive layouts may require additional decisions when the original Figma file does not include designs for all screen sizes.
-
-## Requirements
-
-- An AI coding agent that supports the Agent Skills format.
-- `figma-console-mcp` configured for tasks involving Figma designs.
-- Access to the relevant Figma files and design information.
-- A local development environment for running and previewing static websites.
-
-### Figma Design Preparation
-
-For accurate and reliable implementation, the Figma design should be properly structured before development begins.
-
-- Use **Auto Layout** for frames and components wherever applicable.
-- Use **Layout Grids** to define consistent alignment, columns, and page structure.
-- Ensure that spacing, dimensions, alignment, and constraints are properly configured.
-- Avoid relying on manually positioned elements when a layout-based structure is more appropriate.
-
-Poorly structured designs or missing layout properties may require additional interpretation and can reduce implementation accuracy, responsiveness, and maintainability.
-
-## Related Projects
-
-[figma-console-mcp](https://github.com/southleft/figma-console-mcp) — the Figma MCP server used by this skill.
 
 ## License
 

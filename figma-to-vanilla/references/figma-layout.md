@@ -1,6 +1,6 @@
 # Figma Layout Analysis
 
-This skill is used to analyze the layout structure in Figma before implementing a static HTML/CSS/JS layout.
+This reference is used to analyze the layout structure in Figma before implementing a static HTML/CSS/JS layout.
 
 The main task is to accurately determine the relationships between elements, Auto Layout, Layout Grid, spacing, alignment, containers, and responsive structure in Figma, and use them as the basis for choosing the correct CSS mechanism while preserving the original visual result.
 

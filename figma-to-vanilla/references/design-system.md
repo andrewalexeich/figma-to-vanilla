@@ -1,12 +1,12 @@
 # UI Kit and Design System
 
-## Purpose
+## 1. Purpose
 
-This document defines the workflow for working with the Figma UI Kit and design system during website implementation.
+This reference is used to define the workflow for working with the Figma UI Kit and design system during website implementation.
 
 The goal is to identify shared design rules and reusable project components, preserve the collected information, and consistently apply it when implementing pages without re-analyzing elements that have already been reviewed.
 
-## Initial UI Kit Analysis
+## 2. Initial UI Kit Analysis
 
 At the beginning of the project, check whether a UI Kit, component library, or other design system materials are available in Figma.
 
@@ -26,7 +26,7 @@ Review the UI Kit progressively, retrieving only the necessary information inste
 
 A UI Kit typically contains components intended for the website. Treat these components as the website's predefined component library rather than limiting the analysis to components already encountered on the first provided page.
 
-## Design System Preparation Before Implementation
+## 3. Design System Preparation Before Implementation
 
 Before starting page implementation, review the available UI Kit materials and prepare the project's base design system.
 
@@ -44,7 +44,7 @@ If the UI Kit does not contain certain required information, do not invent it in
 
 Review the UI Kit and prepare the base design system progressively, avoiding redundant requests to Figma.
 
-## Building and Maintaining the Design System
+## 4. Building and Maintaining the Design System
 
 As the UI Kit and Figma pages are reviewed, extend and refine the project's shared styles, values, and components.
 
@@ -56,7 +56,7 @@ As the UI Kit and Figma pages are reviewed, extend and refine the project's shar
 
 Do not create duplicate CSS Variables, typography classes, or components if the corresponding elements have already been defined and implemented.
 
-## Reusing the Design System Across Pages
+## 5. Reusing the Design System Across Pages
 
 When implementing each subsequent page:
 
@@ -70,7 +70,7 @@ Do not automatically force new elements to conform to the existing design system
 
 Figma remains the source of truth. If new Figma data conflicts with previously established values, verify the reason for the differences and use the current parameters specified by the design.
 
-## If the UI Kit Is Missing or Incomplete
+## 6. If the UI Kit Is Missing or Incomplete
 
 If the UI Kit is unavailable or does not contain all the necessary materials, gradually build the design system based on the provided page designs.
 

@@ -24,7 +24,7 @@ has() { command -v "$1" >/dev/null 2>&1; }
 
 # --- implementation -----------------------------------------------------------
 if has node; then add node ok "minifying CSS/JS (esbuild through npx)" ""
-else add node missing "minification of CSS/JS (esbuild through npx)" "install Node LTS >=20 (nvm or the distribution package)"; fi
+else add node missing "minification of CSS/JS (esbuild through npx)" "install Node.js (nvm or the distribution package)"; fi
 
 if has npx || has npx.cmd; then add npx ok "running esbuild without a local node_modules" ""
 else add npx missing "running esbuild without installing it into the project" "ships with npm (check PATH)"; fi
@@ -54,21 +54,17 @@ if [ -n "$CHROMIUM" ]; then add "headless browser" ok "rendering the page at 1:1
 else add "headless browser" missing "page screenshots for the pixel diff" "python -m playwright install chromium (or a system Chrome/Chromium)"; fi
 
 # --- serving channel (verification.md §2) ------------------------------------
-# Which server shows the page is the user's call, not the skill's: Live Server,
-# nginx, or the harness's own test deployment. Detect candidates, then ask.
-CODE=""
-has code && CODE=$(command -v code)
-LIVE=0
-[ -n "$CODE" ] && "$CODE" --list-extensions 2>/dev/null | grep -qi 'ritwickdey\.liveserver' && LIVE=1
+# Detect available local HTTP servers. The user chooses which one to use.
+# Project-specific preview environments are determined separately.
 SERVE=""
-[ "$LIVE" = "1" ] && SERVE="Live Server"
 has nginx && SERVE="${SERVE}${SERVE:+, }nginx"
 [ -n "$PY" ] && SERVE="${SERVE}${SERVE:+, }python -m http.server"
-has node && SERVE="${SERVE}${SERVE:+, }npx serve"
+has npx && SERVE="${SERVE}${SERVE:+, }npx -y serve"
+
 if [ -n "$SERVE" ]; then
-    add "serving channel" ok "candidates: $SERVE (ask the user which one to use)" ""
+    add "serving channel" ok "local HTTP server candidates: $SERVE (ask the user which one to use)" ""
 else
-    add "serving channel" missing "serving the page over HTTP - Live Server, nginx, or the harness test server" "ask the user which server the harness provides (one interactive question); install nothing silently"
+    add "serving channel" missing "serving the page over HTTP" "ask the user which HTTP server or preview environment is available; install nothing silently"
 fi
 
 # --- repository work ---------------------------------------------------------
@@ -128,8 +124,6 @@ fi
     echo "PYTHON=$PY"
     echo "CHROMIUM=$CHROMIUM"
     echo "ESBUILD_CMD=npx -y esbuild@latest"
-    echo "VSCODE_CLI=$CODE"
-    echo "LIVE_SERVER=$LIVE"
     echo "SERVE_CANDIDATES=$SERVE"
 } > "$CONFIG" 2>/dev/null || true
 

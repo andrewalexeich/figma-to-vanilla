@@ -1,20 +1,28 @@
 # Figma MCP
 
-This skill is used to work with Figma designs through Figma Desktop MCP when implementing, adapting, and verifying a static website.
+This reference defines how to use Figma MCP through a provider-independent MCP client/server when implementing, adapting, and verifying a static website. The skill does not require a specific MCP implementation.
 
 The main task is to retrieve and analyze data from Figma as the source of truth for structure, layout, components, responsive behavior, assets, and visual parameters, as well as to use Figma MCP for subsequent verification of how closely the implementation matches the original design.
 
+Supported options:
+
+| Option | Role | Connection |
+| --- | --- | --- |
+| Official Figma MCP — Remote | Recommended starting point | https://mcp.figma.com/mcp |
+| Official Figma MCP — Desktop | Alternative for supported workflows | http://127.0.0.1:3845/mcp |
+| Figma Console MCP | Supported third-party alternative with additional capabilities; optional | https://github.com/southleft/figma-console-mcp |
+
+The official remote server is recommended. The official desktop server is an alternative for supported workflows; it runs locally through Figma Desktop. Figma Console MCP is optional and is not a mandatory dependency. Different providers expose different tools and capabilities; check the provider's documentation, client compatibility, and limitations. Requirements such as Node.js, Figma Desktop, or a personal access token depend on the selected provider and connection method; they are not universal prerequisites. Do not store tokens in skill, shared, or project configuration.
+
 ## 1. Working with Figma MCP
 
-Use the `figma-desktop-bridge` MCP server for all Figma-related operations.
+Use the configured/connected Figma MCP server that provides the tools required for the task. The skill is provider-independent and does not require any particular implementation. The official Remote MCP is the recommended starting point when choosing a new provider, but the actual selection must depend on the required capabilities and client compatibility.
 
-If multiple Figma MCP implementations are available simultaneously, give preference to `figma-desktop-bridge`.
+If multiple Figma MCP implementations are available simultaneously, select the one that provides the required tools with the least unnecessary overhead before starting the task.
 
-Do not use other Figma MCP implementations to perform the same operations if `figma-desktop-bridge` is available and provides the necessary tools.
+If the selected server becomes unavailable or does not provide the required capabilities, inform the user and explain what is missing. Do not switch to another Figma MCP implementation during the task without the user's approval.
 
-If `figma-desktop-bridge` is unavailable or does not provide the required tool, inform the user. Do not automatically switch to another MCP implementation unless necessary.
-
-When `figma-desktop-bridge` is connected, use it as the source of Figma design data.
+When a Figma MCP server is connected, use it as the source of Figma design data.
 
 Before starting implementation, retrieve and analyze data from Figma through MCP if the task involves a specific Figma design.
 
@@ -64,7 +72,7 @@ If implementing responsive behavior requires selecting a specific Frame/Canvas, 
 
 ## 3. Visual Verification Through Figma MCP
 
-After implementation, reuse the available Figma data to verify how closely the implementation matches the original design.
+After implementation, reuse the available Figma data and MCP capabilities to verify how closely the implementation matches the original design. Do not assume that every provider supports the same visual retrieval or verification capabilities.
 
 Check correspondence with:
 

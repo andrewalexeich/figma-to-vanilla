@@ -1,6 +1,6 @@
 # Figma Components
 
-This skill is used to analyze and transfer Figma components into a reusable structure for static HTML/CSS/JS layouts.
+This reference is used to analyze and transfer Figma components into a reusable structure for static HTML/CSS/JS layouts.
 
 The main task is to identify Components, Component Sets, Variants, Component Properties, and Instances in Figma, combine variants of the same component into a single BEM block, and implement their states and modifications through HTML/CSS/JS without duplicating components or violating the original structure and behavior of the layout.
 
