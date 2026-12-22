@@ -1,6 +1,6 @@
 # Responsiveness, Containers
 
-This skill is used to implement responsive layouts and container structures based on the provided Figma designs.
+This reference is used to implement responsive layouts and container structures based on the provided Figma designs.
 
 The main task is to accurately transfer Figma's Fluid Responsive system, use the specified breakpoints and scaling coefficients, determine the actual dimensions and constraints of containers based on the design structure, and implement responsive behavior only on the basis of the provided responsive designs, without independently inventing breakpoints, layouts, or structural changes.
 

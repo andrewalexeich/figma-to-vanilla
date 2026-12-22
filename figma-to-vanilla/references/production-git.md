@@ -1,6 +1,6 @@
 # Minification, WebP, Production, .gitignore, Git, GitHub
 
-This skill is used to prepare a static website for production, minify CSS/JavaScript, convert images to WebP, and work with `.gitignore`, Git, and GitHub.
+This reference is used to prepare a static website for production, minify CSS/JavaScript, convert images to WebP, and work with `.gitignore`, Git, and GitHub.
 
 The main task is to correctly prepare production files, preserve source assets and project structure, perform the necessary Git and GitHub operations, and ensure the project is ready for deployment without introducing unnecessary changes.
 
@@ -442,7 +442,7 @@ If authentication or access is unavailable, inform the user.
 
 Do not claim that a repository has been created or a push has been completed unless the corresponding operation has actually completed successfully.
 
-The `.agents/` or `.claude/` directory must not be used as a location for the website's HTML/CSS/JS files.
+The agent instruction files at the project root (`AGENTS.md`, `CLAUDE.md`) must not be used as a location for the website's HTML/CSS/JS files.
 
 ## 7. Deploy Verification
 

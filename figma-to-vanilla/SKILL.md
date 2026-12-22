@@ -123,8 +123,11 @@ When clarification or user input is needed during the project, use interactive q
 
 If the AI agent does not support interactive questions, use a clear text-based question instead.
 
-On the first task in a new environment, check the toolchain before implementing (`references/preflight.md`) and offer whatever is missing as one multiselect question.
+On the first task in a new environment:
 
+1. Check the toolchain using `references/preflight.md` and present all missing tools in one multiselect question. Install only the tools selected and approved by the user.
+2. If the task involves Figma, read `references/mcp-rules.md` and verify that the required Figma MCP tools are available before performing Figma-related operations.
+3. If the required MCP tools are unavailable, follow the provider-specific setup instructions in `references/mcp-rules.md`. Obtain the user's approval before changing the agent's MCP configuration.
 
 # 4. Reference Rules
 
@@ -149,80 +152,79 @@ If it becomes clear during the work that the task affects an additional area, re
 | `references/figma-layout.md` | Figma Auto Layout, Layout Grid, spacing, Grid/Flexbox, container structure, `position: absolute` |
 | `references/assets.md` | fonts, images, SVG, favicon, WebP, asset import and processing |
 | `references/animations.md` | animations, transitions, interactive states, storyboard, Prototype connections, GSAP |
-| `references/verification.md` | visual verification, Live Server, responsive testing, and final result verification |
+| `references/verification.md` | visual verification, local HTTP server, responsive testing, and final result verification |
 | `references/production-git.md` | minification, production files, `.gitignore`, Git, and GitHub |
-| `references/sync-and-contribute.md` | checking this copy against the author's repository before work, updating it, or preparing a pull request with new rules |
 | `references/preflight.md` | the first task in a new environment, checking the toolchain, and installing what is missing |
 
 ## Basic Combinations
 
 For initial UI Kit analysis and design system preparation:
 
-1. `mcp-rules.md`
-2. `design-system.md`
-3. `css-conventions.md`
-4. `figma-components.md`
-5. `figma-layout.md` — if layout parameters need to be analyzed
-6. `fluid-responsive.md` — if responsive typography or layout needs to be analyzed
+1. `references/mcp-rules.md`
+2. `references/design-system.md`
+3. `references/css-conventions.md`
+4. `references/figma-components.md`
+5. `references/figma-layout.md` — if layout parameters need to be analyzed
+6. `references/fluid-responsive.md` — if responsive typography or layout needs to be analyzed
 
 For ordinary Figma implementation:
 
-1. `mcp-rules.md`
-2. `structure.md`
-3. `css-conventions.md`
-4. `figma-layout.md`
-5. `fluid-responsive.md`
-6. `figma-components.md` — if Components/Variants are used
-7. `design-system.md` — if a UI Kit or shared design system has already been analyzed, or if existing shared styles and components need to be reused across pages
-8. `assets.md` — if images, fonts, or other assets are used
-9. `verification.md` — before completing the task
+1. `references/mcp-rules.md`
+2. `references/structure.md`
+3. `references/css-conventions.md`
+4. `references/figma-layout.md`
+5. `references/fluid-responsive.md`
+6. `references/figma-components.md` — if Components/Variants are used
+7. `references/design-system.md` — if a UI Kit or shared design system has already been analyzed, or if existing shared styles and components need to be reused across pages
+8. `references/assets.md` — if images, fonts, or other assets are used
+9. `references/verification.md` — before completing the task
 
 For modifying existing HTML/CSS/JS:
 
-1. `structure.md`
-2. `css-conventions.md` — if CSS is affected
-3. `fluid-responsive.md` — if responsive behavior is affected
-4. `verification.md` — if the change affects the visual result
+1. `references/structure.md`
+2. `references/css-conventions.md` — if CSS is affected
+3. `references/fluid-responsive.md` — if responsive behavior is affected
+4. `references/verification.md` — if the change affects the visual result
 
 For animations:
 
-1. `mcp-rules.md`
-2. `animations.md`
-3. `structure.md`
-4. `css-conventions.md`
-5. `figma-layout.md` — if the animation is related to layout
-6. `fluid-responsive.md` — if the animation depends on a breakpoint
-7. `verification.md`
+1. `references/mcp-rules.md`
+2. `references/animations.md`
+3. `references/structure.md`
+4. `references/css-conventions.md`
+5. `references/figma-layout.md` — if the animation is related to layout
+6. `references/fluid-responsive.md` — if the animation depends on a breakpoint
+7. `references/verification.md`
 
 For working with assets only:
 
-1. `assets.md`
-2. `structure.md` — if HTML/CSS references need to be changed
+1. `references/assets.md`
+2. `references/structure.md` — if HTML/CSS references need to be changed
 
 For production/Git:
 
-1. `production-git.md`
-2. `structure.md`
-3. `assets.md`
-4. `verification.md` — when production files or the final website need to be verified
+1. `references/production-git.md`
+2. `references/structure.md`
+3. `references/assets.md`
+4. `references/verification.md` — when production files or the final website need to be verified
 
 ## Rule for Figma
 
-If a task involves a specific Figma design, use `mcp-rules.md` first, then read only the reference files related to the identified structure and task.
+If a task involves a specific Figma design, use `references/mcp-rules.md` first, then read only the reference files related to the identified structure and task.
 
-When a task involves the initial analysis of a UI Kit or design system, read `mcp-rules.md` first, followed by `design-system.md` and the corresponding reference files for the materials being analyzed or transferred.
+When a task involves the initial analysis of a UI Kit or design system, read `references/mcp-rules.md` first, followed by `references/design-system.md` and the corresponding reference files for the materials being analyzed or transferred.
 
 For example, if a section needs to be implemented using Auto Layout, Components, and responsive versions, the following files must be read:
 
-`mcp-rules.md`
-`figma-layout.md`
-`figma-components.md`
-`fluid-responsive.md`
-`structure.md`
-`css-conventions.md`
-`verification.md`
+`references/mcp-rules.md`
+`references/figma-layout.md`
+`references/figma-components.md`
+`references/fluid-responsive.md`
+`references/structure.md`
+`references/css-conventions.md`
+`references/verification.md`
 
-Do not read `animations.md`, `production-git.md`, or `assets.md` if the current task does not involve them.
+Do not read `references/animations.md`, `references/production-git.md`, or `references/assets.md` if the current task does not involve them.
 
 ## Priority Rule
 
@@ -241,3 +243,37 @@ If two project rules genuinely conflict with each other, do not choose an option
 If a required reference file has already been read during the current task and its rules have not changed, it does not need to be read again unless necessary.
 
 When moving on to a new task, determine the necessary reference files again based on the current context.
+
+# 5. Efficiency and Tool Scope
+
+### Iteration
+
+Perform ordinary text, CSS, HTML, and local logic changes in a single iteration. Do not split a simple task into multiple stages unless necessary. For already implemented layouts, do not perform another full project analysis unless the current task requires it.
+
+### Terminal and tools
+
+For ordinary layout work and local changes, the following are prohibited:
+
+- bash
+- Python
+- Node.js scripts
+- test scripts
+- terminal QA
+
+Terminal usage is permitted only if the user explicitly requests it or the task is technically impossible without a terminal. This prohibition does not apply to reading project instructions, including `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, and files in `references/` — use the agent's built-in file-reading tools for those, not the terminal.
+
+This restriction does not apply to commands and scripts explicitly required by `references/preflight.md`, `references/mcp-rules.md`, and `references/verification.md` for environment checks, MCP setup and connection verification, provider-specific configuration, local server management, browser-based verification, and pixel-diff measurements.
+
+### Analysis scope
+
+Analyze only the parts of the project and Figma that the current task affects: the Frame, Component, Variant, or breakpoint named by the user, unless the task requires more. Do not repeat a full analysis of already implemented breakpoints, sections, or components.
+
+# 6. User Communication
+
+- Keep responses concise and focused on the task.
+- Do not reproduce modified source code unless the user asks for it.
+- Do not repeat project rules or implementation details that are already established and do not need explanation.
+- After a simple change, briefly confirm what was done.
+- After a complex task, summarize the changes and report the verification actually performed.
+- Clearly communicate important risks, unresolved conflicts, limitations, or decisions that require the user's input.
+- Do not claim that a change or verification succeeded unless it was actually completed.

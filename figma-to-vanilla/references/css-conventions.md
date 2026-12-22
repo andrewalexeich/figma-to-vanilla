@@ -1,6 +1,6 @@
 # CSS, CSS Variables, BEM, Typography
 
-This skill is used to organize CSS code and transfer typography and class structure from Figma into a static HTML/CSS/JS layout.
+This reference is used to organize CSS code and transfer typography and class structure from Figma into a static HTML/CSS/JS layout.
 
 The main task is to accurately implement dimensions and layout using CSS, move repeated values into CSS variables, follow the BEM methodology and a consistent container pattern, and preserve Figma typography parameters.
 

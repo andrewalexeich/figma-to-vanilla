@@ -1,6 +1,6 @@
 # Animations
 
-This skill is used to implement animations and interactive states of a static website based on the provided design and storyboard in Figma.
+This reference is used to implement animations and interactive states of a static website based on the provided design and storyboard in Figma.
 
 The main task is to transfer the behavior of elements specified by the design into HTML/CSS/JS as accurately as possible, while preserving the existing project structure, layout, components, responsive behavior, and visual result.
 

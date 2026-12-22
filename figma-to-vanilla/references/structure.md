@@ -1,6 +1,6 @@
 # Project Structure, HTML, JavaScript, Favicon
 
-This skill is used to ensure compliance with the structure of a static HTML/CSS/JS project, file placement rules, and the organization of HTML, JavaScript, and favicon files.
+This reference is used to ensure compliance with the structure of a static HTML/CSS/JS project, file placement rules, and the organization of HTML, JavaScript, and favicon files.
 
 The main task is to preserve the established project architecture, place HTML, CSS, JavaScript, fonts, images, and favicon files in their designated directories, and implement a semantic HTML structure without creating unnecessary files or directories.
 
@@ -8,9 +8,9 @@ The main task is to preserve the established project architecture, place HTML, C
 
 ### Configuration Files
 
-Project rules are organized into files in the `.agents/` directory (for OpenCode, Codex, Cline, and other compatible AI agents) and in the `.claude/` directory (for Claude Code).
+Project rules are organized in `AGENTS.md` at the project root, with `CLAUDE.md` as a single import for Claude Code.
 
-These directories are used only for agent configuration and project instructions. Do not use them to store the website's HTML, CSS, JavaScript, or other website resources.
+These files are used only for agent configuration and project instructions. Do not use them to store the website's HTML, CSS, JavaScript, or other website resources.
 
 ### Website Structure
 
